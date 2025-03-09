@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: "{{ .Release.Name }}-create-scaledobjects"
+spec:
+  template:
+    spec:
+      serviceAccountName: {{ .Release.Name }}-keda-creator
+      containers:
+        - name: create-scaledobjects
+          image: bitnami/kubectl:latest
+          command:
+            - /bin/sh
+            - -c
+            - |
+              # Wait for KEDA CRDs
+              echo "Waiting for KEDA CRDs to be available..."
+              until kubectl get crd scaledobjects.keda.sh 2>/dev/null; do
+                echo "Waiting for KEDA CRDs..."
+                sleep 5
+              done
+              echo "KEDA CRDs are available!"
+              
+              # Create ScaledObjects for each worker
+              {{- range .Values.queueWorkers }}
+              cat <<EOF | kubectl apply -f -
+              apiVersion: keda.sh/v1alpha1
+              kind: ScaledObject
+              metadata:
+                name: {{ .name }}-worker-keda
+              spec:
+                scaleTargetRef:
+                  name: {{ .name }}-worker
+                  kind: Deployment
+                  apiVersion: apps/v1
+                minReplicaCount: {{ .minReplicas }}
+                maxReplicaCount: {{ .maxReplicas }}
+                triggers:
+                  - type: rabbitmq
+                    metadata:
+                      queueName: {{ .name }}
+                      host: "amqp://user:password@{{ $.Release.Name }}-rabbitmq:5672"
+                      queueLength: {{ .autoscale.queueSizeThreshold | quote }}
+              EOF
+              {{- end }}
+      restartPolicy: OnFailure
+  backoffLimit: 20

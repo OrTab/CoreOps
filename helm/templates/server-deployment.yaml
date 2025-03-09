@@ -15,6 +15,6 @@ spec:
       containers:
         - name: server
           image: coreops/server:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000

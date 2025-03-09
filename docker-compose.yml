@@ -1,0 +1,32 @@
+version: "3"
+
+services:
+  dependencies:
+    build:
+      context: .
+      dockerfile: docker/dependencies.dockerfile
+    image: ${REGISTRY:-coreops}/dependencies:${VERSION:-latest}
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/server.dockerfile
+    image: ${REGISTRY:-coreops}/server:${VERSION:-latest}
+    depends_on:
+      - dependencies
+
+  workers:
+    build:
+      context: .
+      dockerfile: docker/workers.dockerfile
+    image: ${REGISTRY:-coreops}/workers:${VERSION:-latest}
+    depends_on:
+      - dependencies
+
+  cron:
+    build:
+      context: .
+      dockerfile: docker/cron.dockerfile
+    image: ${REGISTRY:-coreops}/cron:${VERSION:-latest}
+    depends_on:
+      - dependencies

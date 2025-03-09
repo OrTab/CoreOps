@@ -1,0 +1,24 @@
+{{- range .Values.queueWorkers }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .name }}-worker
+spec:
+  replicas: {{ .minReplicas }}
+  selector:
+    matchLabels:
+      app: {{ .name }}-worker
+  template:
+    metadata:
+      labels:
+        app: {{ .name }}-worker
+    spec:
+      containers:
+        - name: worker
+          image: coreops/workers:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: WORKER_TYPE
+              value: "{{ .name }}"
+---
+{{- end }}

@@ -1,16 +1,23 @@
 server:
   replicas: 1
 
-workers:
-  - name: cache
-    minReplicas: 1
-    maxReplicas: 10
-    deploymentType: cronJob
-    schedule: "*/15 * * * *" # Run every 15 minutes
+queueWorkers:
   - name: email
     minReplicas: 1
     maxReplicas: 5
-    deploymentType: queueBased
     autoscale:
-      enabled: true
       queueSizeThreshold: 50
+
+cronJobs:
+  - name: cache-update
+    schedule: "*/15 * * * *"
+
+keda:
+  enabled: true
+  crds:
+    install: true
+
+rabbitmq:
+  persistence:
+    enabled: true
+    size: "1Gi"

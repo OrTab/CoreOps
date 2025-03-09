@@ -1,0 +1,21 @@
+{{- range .Values.cronJobs }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .name }}-job
+spec:
+  schedule: {{ .schedule | quote }}
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: worker
+              image: coreops/cron:latest
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: WORKER_TYPE
+                  value: "{{ .name }}"
+          restartPolicy: OnFailure
+---
+{{- end }}
