@@ -9,7 +9,12 @@
     "build-server": "tsc -p tsconfig.json",
     "build-workers": "tsc -p src/workers/tsconfig.json",
     "build-cron": "tsc -p src/cron/tsconfig.json",
-    "start": "nodemon src/server.ts"
+    "start:rabbitmq": "docker-compose -f docker-compose.dev.yml up rabbitmq",
+    "stop:rabbitmq": "docker-compose -f docker-compose.dev.yml down",
+    "start:server": "nodemon src/server.ts",
+    "start:worker-dev": "nodemon src/workers/worker-runner.dev.ts",
+    "start:dev": "concurrently --new-instance -k -n \"RABBITMQ,SERVER,WORKER\" -c \"blue,green,yellow\" \"npm run start:rabbitmq\" \"npm run start:server\" \"npm run start:worker-dev\"",
+    "stop:dev": "npm run stop:rabbitmq"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +22,7 @@
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.13.9",
+    "concurrently": "^9.1.2",
     "nodemon": "^3.1.9",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"

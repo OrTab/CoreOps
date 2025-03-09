@@ -31,8 +31,8 @@ fi
 echo "Installing Helm chart..."
 helm dependency update ./helm
 helm install coreops ./helm \
-  --set rabbitmq.auth.username="${RABBITMQ_USERNAME}" \
-  --set rabbitmq.auth.password="${RABBITMQ_PASSWORD}" \
+  --set rabbitmq.username="${RABBITMQ_USERNAME}" \
+  --set rabbitmq.password="${RABBITMQ_PASSWORD}" \
   || helm upgrade --install coreops ./helm \
   --set rabbitmq.username="${RABBITMQ_USERNAME}" \
   --set rabbitmq.password="${RABBITMQ_PASSWORD}"
