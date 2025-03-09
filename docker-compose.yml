@@ -7,7 +7,7 @@ services:
       dockerfile: docker/dependencies.dockerfile
     image: ${REGISTRY:-coreops}/dependencies:${VERSION:-latest}
 
-  api:
+  server:
     build:
       context: .
       dockerfile: docker/server.dockerfile

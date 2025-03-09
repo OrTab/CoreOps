@@ -39,7 +39,7 @@ spec:
                   - type: rabbitmq
                     metadata:
                       queueName: {{ .name }}
-                      host: "amqp://user:password@{{ $.Release.Name }}-rabbitmq:5672"
+                      host: "amqp://{{ $.Values.rabbitmq.username }}:{{ $.Values.rabbitmq.password }}@{{ $.Release.Name }}-rabbitmq:5672"
                       queueLength: {{ .autoscale.queueSizeThreshold | quote }}
               EOF
               {{- end }}

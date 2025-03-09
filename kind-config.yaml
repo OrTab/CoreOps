@@ -7,6 +7,9 @@ nodes:
       - containerPort: 30000
         hostPort: 3000
         protocol: TCP
+      - containerPort: 31672
+        hostPort: 15672
+        protocol: TCP
 containerdConfigPatches:
   - |-
     [plugins."io.containerd.grpc.v1.cri".registry.mirrors."${REGISTRY:-coreops}"]

@@ -20,8 +20,21 @@ kind load docker-image ${SERVER_IMAGE} --name coreops
 kind load docker-image ${WORKERS_IMAGE} --name coreops
 kind load docker-image ${CRON_IMAGE} --name coreops
 
+echo "Sourcing environment variables from .env file..."
+if [ -f "./helm/.env" ]; then
+  source ./helm/.env
+  echo "Environment variables loaded successfully."
+else
+  echo "Warning: ./helm/.env file not found. Environment variables may not be available for Helm."
+fi
+
 echo "Installing Helm chart..."
 helm dependency update ./helm
-helm install coreops ./helm || helm upgrade --install coreops ./helm
+helm install coreops ./helm \
+  --set rabbitmq.auth.username="${RABBITMQ_USERNAME}" \
+  --set rabbitmq.auth.password="${RABBITMQ_PASSWORD}" \
+  || helm upgrade --install coreops ./helm \
+  --set rabbitmq.username="${RABBITMQ_USERNAME}" \
+  --set rabbitmq.password="${RABBITMQ_PASSWORD}"
 
 echo "Setup complete!" 

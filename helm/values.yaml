@@ -21,3 +21,8 @@ rabbitmq:
   persistence:
     enabled: true
     size: "1Gi"
+  plugins: "rabbitmq_management"
+  service:
+    type: NodePort
+    nodePorts:
+      manager: "31672"

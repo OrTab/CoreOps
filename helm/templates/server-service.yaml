@@ -5,8 +5,8 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - port: 3000 # Internal cluster port
-      targetPort: 3000 # Your Node.js server port
-      nodePort: 30000 # External access port
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30000
   selector:
     app: my-server
