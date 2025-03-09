@@ -40,9 +40,12 @@ docker-compose.override.yml
 .dockerignore
 
 # Kubernetes
-helm-chart/charts/
-helm-chart/templates/*.yaml
-helm-chart/values.yaml
+# Helm dependencies
+helm/charts/
+# Helm package files
+*.tgz
+# Helm generated templates
+.helm/
 
 # GitHub Actions
 .github/workflows/*.log
@@ -50,3 +53,7 @@ helm-chart/values.yaml
 # Misc
 *.bak
 *.swp
+*.tmp
+*.orig
+*~
+
