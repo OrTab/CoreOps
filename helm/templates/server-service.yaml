@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-server-service
+spec:
+  type: NodePort
+  ports:
+    - port: 3000 # Internal cluster port
+      targetPort: 3000 # Your Node.js server port
+      nodePort: 30000 # External access port
+  selector:
+    app: my-server
