@@ -2,7 +2,7 @@ server:
   replicas: 1
 
 queueWorkers:
-  - name: email
+  - name: email-sender
     minReplicas: 1
     maxReplicas: 5
     autoscale:

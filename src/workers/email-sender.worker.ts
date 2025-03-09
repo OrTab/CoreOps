@@ -1,16 +1,16 @@
-async function startWorker() {
+async function startWorkerEmail() {
   try {
     while (true) {
       console.log("Kubernetes environment variable:", process.env.WORKER_TYPE);
-      await new Promise((resolve) => setTimeout(resolve, 5000)); // 5 second delay
+      await new Promise((resolve) => setTimeout(resolve, 5000));
     }
   } catch (error) {
     console.error("Worker error:", error);
-    startWorker();
+    startWorkerEmail();
   }
 }
 
-startWorker().catch((error) => {
+startWorkerEmail().catch((error) => {
   console.error("Fatal worker error:", error);
   process.exit(1);
 });
